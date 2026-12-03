@@ -1,5 +1,7 @@
 # @alltcgapi/mcp
 
+[![alltcgapi/mcp-server MCP server](https://glama.ai/mcp/servers/alltcgapi/mcp-server/badges/score.svg)](https://glama.ai/mcp/servers/alltcgapi/mcp-server)
+
 An [MCP](https://modelcontextprotocol.io) server for [alltcgapi](https://alltcgapi.com), the trading
 card game API. It gives an agent seven tools over one catalogue of 19 games: cards, sets, sealed
 products and the current Cardmarket (EUR) and TCGplayer (USD) quotes of each, every quote with its
@@ -144,8 +146,8 @@ reads pages and keeps the matching rows, up to eight pages, and says when it sto
 ## Over HTTP
 
 The package carries a second entry, `dist/http-main.js`, that serves the same seven tools over
-streamable HTTP. It is what runs behind the hosted server at `https://mcp.alltcgapi.com/mcp`; the
-stdio entry above is unchanged.
+streamable HTTP. It is what the hosted server will run, once it is available; the stdio entry above
+is unchanged.
 
 Over HTTP the server holds no key of its own. Each request carries an OAuth Bearer token. The server
 checks it against the API's token introspection endpoint (RFC 7662), refuses a token issued for

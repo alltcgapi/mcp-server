@@ -22,7 +22,9 @@ test('server.json: nome, versione e pacchetto coincidono con package.json', () =
   // Il registro MCP tronca oltre i 100 caratteri.
   assert.ok(manifest.description.length <= 100, manifest.description.length);
   assert.deepEqual(npm.environmentVariables.map((v) => v.name), ['ALLTCG_API_KEY', 'ALLTCG_BASE_URL']);
-  assert.equal(manifest.remotes[0].url, 'https://mcp.alltcgapi.com/mcp');
+  // Niente `remotes` finche' il server ospitato non risponde: il registro MCP
+  // elencherebbe un indirizzo morto. Torna con mcp.alltcgapi.com (CLAUDE.md).
+  assert.equal(manifest.remotes, undefined);
 });
 
 test('il plugin Claude lancia la versione di package.json, con la chiave dal campo sensibile', () => {

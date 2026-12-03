@@ -35,11 +35,5 @@
         }
       ]
     }
-  ],
-  "remotes": [
-    {
-      "type": "streamable-http",
-      "url": "https://mcp.alltcgapi.com/mcp"
-    }
   ]
 }
