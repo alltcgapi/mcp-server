@@ -3,8 +3,8 @@
   "name": "com.alltcgapi/mcp",
   "title": "alltcgapi",
   "description": "Cards, sets, sealed products and current Cardmarket (EUR) and TCGplayer (USD) prices for 19 TCGs.",
-  "version": "0.1.1",
-  "websiteUrl": "https://alltcgapi.com/docs",
+  "version": "0.1.2",
+  "websiteUrl": "https://alltcgapi.com/docs?utm_source=mcp&utm_medium=owned&utm_campaign=server.json",
   "repository": {
     "url": "https://github.com/alltcgapi/mcp-server",
     "source": "github"
@@ -14,7 +14,7 @@
       "registryType": "npm",
       "registryBaseUrl": "https://registry.npmjs.org",
       "identifier": "@alltcgapi/mcp",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "transport": {
         "type": "stdio"
       },

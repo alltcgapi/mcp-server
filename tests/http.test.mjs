@@ -58,6 +58,7 @@ test('i metadati della risorsa nominano l emittente e gli scope, ai due indirizz
     const body = await response.json();
     assert.equal(body.resource, PUBLIC);
     assert.deepEqual(body.authorization_servers, ['https://api.example.test']);
+    assert.equal(body.resource_documentation, 'https://alltcgapi.com/docs?utm_source=mcp&utm_medium=owned&utm_campaign=http.ts');
     assert.deepEqual(body.scopes_supported, ['catalog:read', 'prices:read']);
   }
 });
@@ -121,7 +122,7 @@ test('profilo store: un rifiuto commerciale non porta piani ne il listino', () =
   });
   const text = errorResult(error, { profile: 'store', hasKey: true }).content[0].text;
   assert.match(text, /^TRIAL_EXPIRED: the connected account does not include this/);
-  assert.match(text, /Their account: https:\/\/alltcgapi\.com\/account$/);
+  assert.match(text, /Their account: https:\/\/alltcgapi\.com\/account\?utm_source=mcp&utm_medium=owned&utm_campaign=server\.ts$/);
   assert.doesNotMatch(text, /plan|billing|800|free trial/i);
 });
 

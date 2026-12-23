@@ -17,9 +17,8 @@
  * produrlo e' fare la media fra un euro e un dollaro.
  */
 export const CURRENCY_CAVEAT =
-  'Cardmarket quotes are in EUR and TCGplayer quotes in USD. Nothing is converted: never add, average or ' +
-  'compare a EUR figure with a USD figure as if they were one number. Report each market separately, with its ' +
-  'currency.';
+  'Cardmarket quotes are in EUR and TCGplayer quotes are in USD. A TCGplayer quote with region: null was received in EUR and converted back to USD. ' +
+  'Never add, average or compare a EUR figure with a USD figure as if they were one number. Report each market separately, with its currency.';
 
 export const DATE_CAVEAT =
   'Every quote carries as_of, the day (UTC) the source last quoted it. Quotes are current, not live: the API ' +
@@ -63,7 +62,7 @@ export const NOT_PRESENT = [
   'No price history through these tools: they return only the latest quote of each series. The REST API ' +
     'serves the history of a card or a sealed product; this server has no tool for it yet.',
   'No graded prices (PSA, BGS, CGC and the like).',
-  'No currency conversion: EUR stays EUR and USD stays USD.',
+  'Quotes are available only in EUR or USD. You cannot request another currency.',
   'No individual listings, sellers or stock counts.',
   'No photo recognition: a card cannot be identified from an image here.',
   'No rules text search and no deck legality: attributes carry what each game publishes, unevenly.',

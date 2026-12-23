@@ -3,7 +3,7 @@
 // manifest pubblicherebbe un plugin che installa la versione vecchia, e
 // nessuno se ne accorgerebbe.
 import assert from 'node:assert/strict';
-import { readFileSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { test } from 'node:test';
 import { FOREIGN } from './helpers.mjs';
 
@@ -64,5 +64,32 @@ test('nessun file pubblicato nomina fonti interne o altri prodotti', () => {
   for (const path of published) {
     const text = readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
     assert.doesNotMatch(text, FOREIGN, path);
+  }
+});
+
+test('le destinazioni pubblicate per i lettori hanno gli UTM del canale', () => {
+  const paths = [
+    [pkg.homepage, '/docs', 'npm', 'mcp-server'],
+    [read('server.json').websiteUrl, '/docs', 'mcp', 'server.json'],
+    [read('.claude-plugin/plugin.json').homepage, '/docs', 'claude', 'plugin.json'],
+    [read('.claude-plugin/marketplace.json').owner.url, '/', 'claude', 'marketplace.json'],
+    [read('.cursor-plugin/plugin.json').homepage, '/docs', 'cursor', 'plugin.json'],
+  ];
+  // Nel repo pubblico del server MCP i pacchetti fratelli non vengono copiati.
+  if (existsSync(new URL('../../sync-public.sh', import.meta.url))) {
+    const publishedLink = (path) => readFileSync(new URL(path, import.meta.url), 'utf8')
+      .match(/https:\/\/alltcgapi\.com[^\s:]*/)?.[0];
+    paths.push(
+      [publishedLink('../../discord-bot/.env.example'), '/free-api-key', 'github', 'tcg-discord-bot'],
+      [publishedLink('../../sdk-go/version.go'), '/', 'go', 'sdk-go'],
+    );
+  }
+  for (const [href, path, source, campaign] of paths) {
+    const url = new URL(href);
+    assert.equal(url.origin, 'https://alltcgapi.com');
+    assert.equal(url.pathname, path);
+    assert.deepEqual([...url.searchParams], [
+      ['utm_source', source], ['utm_medium', 'owned'], ['utm_campaign', campaign],
+    ]);
   }
 });

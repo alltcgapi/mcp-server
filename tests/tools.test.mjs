@@ -12,7 +12,7 @@ test('sette strumenti, tutti in sola lettura, con titolo e regola di consegna', 
   const { server, tools } = registry(t);
   try {
     assert.deepEqual([...tools.keys()], [...TOOL_NAMES]);
-    const suffix = ' If a call is refused with TRIAL_EXPIRED or QUOTA_EXCEEDED, tell the user as written and do not retry; RATE_LIMITED says how many seconds to wait.';
+    const suffix = ' On QUOTA_EXCEEDED, tell the user the reset date if one is provided. On TRIAL_EXPIRED, relay the historical or custom trial error. Do not retry either quota error. RATE_LIMITED says how many seconds to wait.';
     for (const [name, { config }] of tools) {
       assert.equal(typeof config.title, 'string', name);
       assert.equal(config.annotations.readOnlyHint, true, name);
@@ -348,7 +348,7 @@ test('scansione: un 429 breve a meta strada si aspetta e si riprova una volta, s
   }
 });
 
-test('scansione: un 429 lungo (quota, non il secondo) torna com e, senza attese', async (t) => {
+test('scansione: un limite di frequenza oltre il tetto di attesa torna subito', async (t) => {
   const { server, tools } = registry(t);
   const seen = fakeApi(t, () => Response.json(errorBody('RATE_LIMITED', 'Rate limit exceeded: your plan allows 300 requests per minute.'), { status: 429, headers: { 'retry-after': '40' } }));
   try {
@@ -358,6 +358,24 @@ test('scansione: un 429 lungo (quota, non il secondo) torna com e, senza attese'
     assert.equal(seen.length, 1);
     assert.ok(Date.now() - started < 1000);
     assert.match(result.content[0].text, /Retry after 40 s\./);
+  } finally {
+    await server.close();
+  }
+});
+
+test('scansione: la quota Free esaurita indica quando riprendere e non viene ritentata', async (t) => {
+  const { server, tools } = registry(t);
+  const resetsAt = '2026-12-01T00:00:00Z';
+  const seen = fakeApi(t, () => Response.json(errorBody('QUOTA_EXCEEDED', 'Not enough credits left.', {
+    window: 'period', remaining: 0, resets_at: resetsAt,
+  }), { status: 429, headers: { 'retry-after': '1' } }));
+  try {
+    const result = await tools.get('atcg_search_sealed').handler({ game: 'onepiece', name: 'box' });
+    assert.equal(result.isError, true);
+    assert.equal(seen.length, 1);
+    assert.ok(result.content[0].text.includes(resetsAt));
+    assert.match(result.content[0].text, /Quota resets in 1 s\./);
+    assert.doesNotMatch(result.content[0].text, /Retry after/);
   } finally {
     await server.close();
   }

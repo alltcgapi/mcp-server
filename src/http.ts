@@ -93,7 +93,7 @@ export function createApp(config: AppConfig): App {
     scopes_supported: [...SCOPES],
     bearer_methods_supported: ['header'],
     resource_name: 'alltcgapi',
-    resource_documentation: config.documentation ?? 'https://alltcgapi.com/docs',
+    resource_documentation: config.documentation ?? 'https://alltcgapi.com/docs?utm_source=mcp&utm_medium=owned&utm_campaign=http.ts',
   };
 
   // `expectedResource` oltre al controllo del verificatore: la libreria

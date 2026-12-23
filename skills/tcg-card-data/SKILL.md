@@ -49,5 +49,9 @@ credits on the user's account, so answer with the fewest calls that settle the q
 
 ## Refusals
 
-`TRIAL_EXPIRED` and `QUOTA_EXCEEDED` mean the account needs something only its owner can do. Tell
-the user as written and stop; do not retry. `RATE_LIMITED` says how many seconds to wait.
+For `QUOTA_EXCEEDED`, relay the error and the reset date when present. A `day` window resets
+at 00:00 UTC. A `period` window may have no reset date. If the error asks for email verification,
+ask the account owner to follow the verification link.
+For `TRIAL_EXPIRED`, relay the error and ask the account owner to act. This code applies to
+historical or custom trials. Never retry either quota error automatically. `RATE_LIMITED`
+says how many seconds to wait.
