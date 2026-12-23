@@ -1,11 +1,11 @@
 {
   "name": "alltcgapi",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Trading card data for agents: cards, sets, sealed products and current Cardmarket (EUR) and TCGplayer (USD) quotes across 19 games, each with its source and date.",
   "author": {
     "name": "alltcgapi.com"
   },
-  "homepage": "https://alltcgapi.com/docs",
+  "homepage": "https://alltcgapi.com/docs?utm_source=cursor&utm_medium=owned&utm_campaign=plugin.json",
   "repository": "https://github.com/alltcgapi/mcp-server",
   "license": "MIT",
   "keywords": ["tcg", "trading-card-game", "card-prices", "cardmarket", "tcgplayer", "mcp"],
@@ -15,7 +15,7 @@
       "ALLTCG_API_KEY": {
         "type": "string",
         "title": "alltcgapi.com API key",
-        "description": "Sent only to api.alltcgapi.com. How to get one: https://alltcgapi.com/free-api-key"
+        "description": "Sent only to api.alltcgapi.com. How to get one: https://alltcgapi.com/free-api-key?utm_source=cursor&utm_medium=owned&utm_campaign=plugin.json"
       }
     },
     "required": ["ALLTCG_API_KEY"]

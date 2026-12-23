@@ -198,7 +198,8 @@ const localContext = (): ErrorContext => ({ profile: 'local', hasKey: (process.e
  * collegato il server, dove si legge che cosa comprende e quanto ne resta.
  * Il testo del rifiuto continua a non nominare piani ne' prezzi.
  */
-export const ACCOUNT_URL = 'https://alltcgapi.com/account';
+export const ACCOUNT_URL = 'https://alltcgapi.com/account?utm_source=mcp&utm_medium=owned&utm_campaign=server.ts';
+const FREE_KEY_URL = 'https://alltcgapi.com/free-api-key?utm_source=mcp&utm_medium=owned&utm_campaign=server.ts';
 
 /** I rifiuti che dipendono dal piano o dal consumo dell'account, non dalla richiesta. */
 const COMMERCIAL_CODES = new Set([
@@ -222,7 +223,7 @@ const MISSING_KEY_HELP = [
   'ALLTCG_API_KEY is not set for this MCP server. Every tool needs it; atcg_get_coverage still reports price coverage and refresh times without it, from public routes.',
   'This cannot be fixed from inside the conversation: it is an environment variable in the MCP client configuration.',
   'Ask the user to add it, then restart the client. The sign-up page creates the account and shows the key once:',
-  'https://alltcgapi.com/free-api-key',
+  FREE_KEY_URL,
 ].join('\n');
 
 function storeErrorText(error: ApiError): string {
@@ -236,7 +237,10 @@ function storeErrorText(error: ApiError): string {
 }
 
 function retryLine(error: ApiError): string {
-  return error.retryAfter === undefined ? '' : ` Retry after ${error.retryAfter} s.`;
+  if (error.retryAfter === undefined) return '';
+  return error.code === 'QUOTA_EXCEEDED'
+    ? ` Quota resets in ${error.retryAfter} s.`
+    : ` Retry after ${error.retryAfter} s.`;
 }
 
 /**
@@ -281,8 +285,7 @@ export function errorResult(error: unknown, context: ErrorContext = localContext
 const { version } = createRequire(import.meta.url)('../package.json') as { version: string };
 
 const LOCAL_HANDOFF =
-  ' If a call is refused with TRIAL_EXPIRED or QUOTA_EXCEEDED, tell the user as written and do not retry; ' +
-  'RATE_LIMITED says how many seconds to wait.';
+  ' On QUOTA_EXCEEDED, tell the user the reset date if one is provided. On TRIAL_EXPIRED, relay the historical or custom trial error. Do not retry either quota error. RATE_LIMITED says how many seconds to wait.';
 const STORE_HANDOFF =
   ' If a call is refused because the connected account does not include it, tell the user as written and do not retry.';
 
@@ -700,7 +703,7 @@ export function createServer(options: ServerOptions = {}): McpServer {
           currency: {
             type: 'string',
             enum: [...CURRENCIES],
-            description: 'Keep only quotes already in this currency. Nothing is ever converted.',
+            description: 'Keep only quotes already in this currency.',
           },
         },
         required: ['type', 'id'],
@@ -791,7 +794,7 @@ export function createServer(options: ServerOptions = {}): McpServer {
       if (live === null) {
         const reason = gamesR.status === 'rejected' && gamesR.reason instanceof ApiError ? gamesR.reason.code : 'an error';
         const keyHint = reason === 'MISSING_API_KEY' && !store
-          ? ' ALLTCG_API_KEY is not set in the MCP client configuration; how to get a key: https://alltcgapi.com/free-api-key.'
+          ? ` ALLTCG_API_KEY is not set in the MCP client configuration; how to get a key: ${FREE_KEY_URL}.`
           : '';
         lines.push(`Set, card and sealed counts are missing: GET /v1/games answered ${reason}.${keyHint} Price coverage below is public.`, '');
       }

@@ -28,9 +28,9 @@ export class ApiError extends Error {
   readonly details: Record<string, unknown> | undefined;
   readonly requestId: string | undefined;
   /**
-   * I secondi di `Retry-After`, quando l'API li manda (solo sui 429 che si
-   * riaprono aspettando). Su `TRIAL_EXPIRED` non c'e' di proposito: i crediti
-   * della prova non tornano, e un modello che legge un'attesa riprova.
+   * I secondi di `Retry-After`, quando l'API li manda. Su `QUOTA_EXCEEDED`
+   * indicano un'attesa fino alla riapertura, senza tentativi automatici.
+   * Su `TRIAL_EXPIRED` la prova storica o negoziata non si rinnova.
    */
   readonly retryAfter: number | undefined;
 

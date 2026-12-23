@@ -2,7 +2,7 @@
 
 [![alltcgapi/mcp-server MCP server](https://glama.ai/mcp/servers/alltcgapi/mcp-server/badges/score.svg)](https://glama.ai/mcp/servers/alltcgapi/mcp-server)
 
-An [MCP](https://modelcontextprotocol.io) server for [alltcgapi](https://alltcgapi.com), the trading
+An [MCP](https://modelcontextprotocol.io) server for [alltcgapi](https://alltcgapi.com?utm_source=npm&utm_medium=owned&utm_campaign=mcp-server), the trading
 card game API. It gives an agent seven tools over one catalogue of 19 games: cards, sets, sealed
 products and the current Cardmarket (EUR) and TCGplayer (USD) quotes of each, every quote with its
 source and the date it was observed.
@@ -18,8 +18,10 @@ games above. All game names and marks are trademarks of their respective owners.
 
 ## Get a key
 
-Sign up at [alltcgapi.com/free-api-key](https://alltcgapi.com/free-api-key): the page creates the
+Sign up at [alltcgapi.com/free-api-key](https://alltcgapi.com/free-api-key?utm_source=npm&utm_medium=owned&utm_campaign=mcp-server): the page creates the
 account and shows the key. A key starts with `atcg_live_` and is shown once.
+
+The free plan covers all 19 games. Verify your email to get 500 credits every month, up to 50 per day. No credit card is required. Commercial use is allowed under the API terms.
 
 ## Install
 
@@ -107,8 +109,9 @@ A quote is one source, one variant, one language, one amount in one currency, an
 observed. An item usually has several, and the API returns them all rather than blending them into a
 single number. The tool keeps it that way:
 
-- **Two currencies, never one figure.** Cardmarket quotes are in EUR and TCGplayer quotes in USD.
-  Nothing is converted. The result opens with one line per currency (how many quotes, from which
+- **Two currencies, never one figure.** Cardmarket quotes are in EUR and TCGplayer quotes are in USD.
+  A TCGplayer quote with region: null was received in EUR and converted back to USD.
+  The result opens with one line per currency (how many quotes, from which
   source, how recent) and, when both are present, a line telling the model to report them apart.
 - **Dates.** Every quote carries `as_of`, a day in UTC: the API serves each source about a day behind.
   When the newest quote in a currency is more than seven days old, the summary line says so, so an
@@ -128,7 +131,7 @@ single number. The tool keeps it that way:
 - No price history through these tools: they return only the latest quote of each series. The REST
   API serves the history of a card or a sealed product; this server has no tool for it yet.
 - No graded prices.
-- No currency conversion.
+- Quotes are available only in EUR or USD. You cannot request another currency.
 - No individual listings, sellers or stock counts.
 - No photo recognition.
 - No rules text search and no deck legality.
@@ -187,4 +190,4 @@ Node 20 or newer. `npm test` builds and runs the unit tests in `tests/` against 
 ## Licence
 
 MIT. Data served by the API carries per-source terms: see
-[alltcgapi.com/legal/attribution](https://alltcgapi.com/legal/attribution).
+[alltcgapi.com/legal/attribution](https://alltcgapi.com/legal/attribution?utm_source=npm&utm_medium=owned&utm_campaign=mcp-server).
